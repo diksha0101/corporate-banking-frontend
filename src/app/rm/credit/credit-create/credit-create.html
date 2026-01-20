@@ -1,0 +1,10 @@
+<h2>Create Credit Request</h2>
+
+<form [formGroup]="creditForm" (ngSubmit)="submit()">
+  <input formControlName="clientId" placeholder="Client ID">
+  <input type="number" formControlName="requestAmount" placeholder="Amount">
+  <input type="number" formControlName="tenureMonths" placeholder="Tenure (months)">
+  <input formControlName="purpose" placeholder="Purpose">
+
+  <button type="submit">Submit</button>
+</form>

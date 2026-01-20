@@ -1,0 +1,41 @@
+<div class="login-wrapper">
+  <div class="login-box">
+    <h2>Corporate Banking Login</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()">
+
+      <div class="field">
+        <label>Username</label>
+        <input
+          type="text"
+          formControlName="username"
+          placeholder="Enter username" />
+
+        <small *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.invalid">
+          Username is required
+        </small>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Enter password" />
+
+        <small *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+          Password is required
+        </small>
+      </div>
+
+      <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+  </div>
+</div>

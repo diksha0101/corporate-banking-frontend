@@ -1,0 +1,55 @@
+<h2>User Management</h2>
+
+<form [formGroup]="userForm" (ngSubmit)="createUser()">
+
+  <input
+    type="text"
+    placeholder="Username"
+    formControlName="username" />
+
+  <input
+    type="email"
+    placeholder="Email"
+    formControlName="email" />
+  <input
+    type="password"
+    placeholder="Password"
+    formControlName="password" />
+    
+  <select formControlName="role">
+    <option value="">Select Role</option> <!-- 🔥 REQUIRED -->
+    <option *ngFor="let role of roles" [value]="role">
+      {{ role }}
+    </option>
+  </select>
+
+  <!-- 🔥 MUST BE type="submit" -->
+  <button type="submit">
+    Create User
+  </button>
+
+</form>
+
+<hr />
+
+<table>
+  <tr>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Role</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let user of users">
+    <td>{{ user.username }}</td>
+    <td>{{ user.email }}</td>
+    <td>{{ user.role }}</td>
+    <td>{{ user.active ? 'Active' : 'Inactive' }}</td>
+    <td>
+      <button (click)="toggleStatus(user)">
+        {{ user.active ? 'Deactivate' : 'Activate' }}
+      </button>
+    </td>
+  </tr>
+</table>

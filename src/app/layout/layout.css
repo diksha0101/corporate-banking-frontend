@@ -1,0 +1,127 @@
+/* ===== ENTERPRISE LAYOUT STYLES ===== */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--neutral-50);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--neutral-50);
+  overflow-y: auto;
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+main.page {
+  padding: var(--space-8);
+  max-width: calc(100vw - 280px - var(--space-16));
+  margin-left: 0;
+}
+
+/* ===== RESPONSIVE LAYOUT ===== */
+@media (max-width: 1024px) {
+  main.page {
+    max-width: calc(100vw - 260px - var(--space-12));
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+  }
+  
+  .enterprise-sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+    transition: left 0.3s ease;
+  }
+  
+  .enterprise-sidebar.open {
+    left: 0;
+  }
+  
+  main.page {
+    max-width: 100vw;
+    padding: var(--space-4);
+    margin-top: 0;
+  }
+  
+  .layout {
+    position: relative;
+  }
+  
+  .layout.mobile-menu-open::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+}
+
+@media (max-width: 480px) {
+  main.page {
+    padding: var(--space-3);
+  }
+}
+
+/* ===== OVERLAY FOR MOBILE MENU ===== */
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ===== LAYOUT TRANSITIONS ===== */
+.layout,
+.content,
+.page {
+  transition: all 0.3s ease;
+}
+
+/* ===== SCROLLBAR STYLING FOR MAIN CONTENT ===== */
+.page::-webkit-scrollbar {
+  width: 8px;
+}
+
+.page::-webkit-scrollbar-track {
+  background: var(--neutral-100);
+}
+
+.page::-webkit-scrollbar-thumb {
+  background: var(--neutral-300);
+  border-radius: var(--radius-sm);
+}
+
+.page::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-400);
+}

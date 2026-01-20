@@ -1,0 +1,22 @@
+<h2>Create Client</h2>
+
+<form [formGroup]="clientForm" (ngSubmit)="submit()">
+  <input formControlName="companyName" placeholder="Company Name">
+  <input formControlName="industry" placeholder="Industry">
+  <input formControlName="address" placeholder="Address">
+
+  <div formGroupName="primaryContact">
+    <input formControlName="name" placeholder="Contact Name">
+    <input formControlName="email" placeholder="Email">
+    <input formControlName="phone" placeholder="Phone">
+  </div>
+
+  <input type="number" formControlName="annualTurnover" placeholder="Annual Turnover">
+
+  <label>
+    <input type="checkbox" formControlName="documentsSubmitted">
+    Documents Submitted
+  </label>
+
+  <button type="submit">Create</button>
+</form>

@@ -1,0 +1,121 @@
+<div class="credit-review-container">
+  <div class="header-section">
+    <h2>Credit Requests Review</h2>
+    <button (click)="refreshRequests()" class="refresh-btn">Refresh</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Loading credit requests...</p>
+  </div>
+
+  <div *ngIf="!loading && requests.length === 0" class="no-requests">
+    <p>No credit requests found.</p>
+  </div>
+
+  <div *ngIf="!loading && requests.length > 0" class="table-container">
+    <div class="debug-info">
+      <p>Total requests: {{ requests.length }}</p>
+      <p>First request: {{ requests[0]?.clientId }}</p>
+    </div>
+    <table class="credit-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Amount</th>
+          <th>Tenure</th>
+          <th>Purpose</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let request of requests; let i = index" class="request-row">
+          <td>{{ i }}: {{ getClientName(request.clientId) }}</td>
+          <td>₹{{ request.requestAmount | number:'1.0-0' }}</td>
+          <td>{{ request.tenureMonths }} months</td>
+          <td>{{ request.purpose }}</td>
+          <td>
+            <span [class]="getStatusClass(request.status || 'Pending')">
+              {{ request.status || 'Pending' }}
+            </span>
+          </td>
+          <td>
+            <button 
+              (click)="selectRequest(request)"
+              class="review-btn"
+              [disabled]="request.status !== 'Pending'">
+              Review
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+  <div *ngIf="selectedRequest" class="review-section">
+    <h3>Review Credit Request</h3>
+    
+    <div class="request-details">
+      <div class="detail-item">
+        <label>Client:</label>
+        <span>{{ getClientName(selectedRequest.clientId) }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Amount:</label>
+        <span>₹{{ selectedRequest.requestAmount | number:'1.0-0' }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Tenure:</label>
+        <span>{{ selectedRequest.tenureMonths }} months</span>
+      </div>
+      <div class="detail-item">
+        <label>Purpose:</label>
+        <span>{{ selectedRequest.purpose }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Current Status:</label>
+        <span [class]="getStatusClass(selectedRequest.status || 'Pending')">
+          {{ selectedRequest.status || 'Pending' }}
+        </span>
+      </div>
+    </div>
+
+    <form [formGroup]="reviewForm" class="review-form">
+      <div class="form-group">
+        <label for="remarks">Remarks:</label>
+        <textarea
+          id="remarks"
+          formControlName="remarks"
+          placeholder="Enter remarks for this decision..."
+          rows="4"
+          required>
+        </textarea>
+      </div>
+
+      <div class="form-actions">
+        <button 
+          type="button"
+          (click)="approveRequest()"
+          class="approve-btn"
+          [disabled]="reviewForm.invalid || selectedRequest.status !== 'Pending'">
+          Approve
+        </button>
+        <button 
+          type="button"
+          (click)="rejectRequest()"
+          class="reject-btn"
+          [disabled]="reviewForm.invalid || selectedRequest.status !== 'Pending'">
+          Reject
+        </button>
+        <button 
+          type="button"
+          (click)="selectedRequest = undefined"
+          class="cancel-btn">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

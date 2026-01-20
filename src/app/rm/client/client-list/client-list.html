@@ -1,0 +1,65 @@
+<div class="client-list-container">
+  <h2>My Clients</h2>
+  
+  <!-- Search and Filter Section -->
+  <div class="filters-section">
+    <div class="search-box">
+      <input 
+        type="text" 
+        placeholder="Search by company name or contact name..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        class="search-input">
+    </div>
+    
+    <div class="filter-box">
+      <select 
+        [(ngModel)]="selectedIndustry"
+        (change)="onIndustryChange()"
+        class="industry-filter">
+        <option value="">All Industries</option>
+        <option *ngFor="let industry of industries" [value]="industry">
+          {{ industry }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Clients Table -->
+  <div class="table-container">
+    <table class="clients-table">
+      <thead>
+        <tr>
+          <th>Company Name</th>
+          <th>Industry</th>
+          <th>Contact Person</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Annual Turnover</th>
+          <th>Documents</th>
+         
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let client of filteredClients" class="client-row">
+          <td>{{ client.companyName }}</td>
+          <td>{{ client.industry }}</td>
+          <td>{{ client.primaryContact.name }}</td>
+          <td>{{ client.primaryContact.email }}</td>
+          <td>{{ client.primaryContact.phone }}</td>
+          <td>{{ client.annualTurnover | number:'1.0-0' }}</td>
+          <td>
+            <span [class]="client.documentsSubmitted ? 'status-submitted' : 'status-pending'">
+              {{ client.documentsSubmitted ? 'Submitted' : 'Pending' }}
+            </span>
+          </td>
+      
+        </tr>
+      </tbody>
+    </table>
+    
+    <div *ngIf="filteredClients.length === 0" class="no-results">
+      <p>No clients found matching your criteria.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,201 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+
+// ===== ENTERPRISE MATERIAL THEME OVERRIDES =====
+
+// Enhanced button styles
+.mat-mdc-raised-button {
+  font-weight: 600 !important;
+  letter-spacing: 0.025em !important;
+  border-radius: var(--radius-md) !important;
+  text-transform: uppercase !important;
+  transition: all 0.2s ease !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.mat-mdc-raised-button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+// Enhanced form field styles
+.mat-mdc-form-field-flex {
+  background-color: white !important;
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--neutral-300) !important;
+  transition: all 0.2s ease !important;
+}
+
+.mat-mdc-form-field-focus .mat-mdc-form-field-flex {
+  border-color: var(--primary-500) !important;
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1) !important;
+}
+
+.mat-mdc-form-field-error {
+  font-size: var(--font-size-xs) !important;
+}
+
+// Enhanced card styles
+.mat-mdc-card {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-md) !important;
+  border: 1px solid var(--neutral-200) !important;
+  transition: all 0.2s ease !important;
+}
+
+.mat-mdc-card:hover {
+  box-shadow: var(--shadow-lg) !important;
+  transform: translateY(-1px) !important;
+}
+
+// Enhanced table styles
+.mat-mdc-table {
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 600 !important;
+  font-size: var(--font-size-sm) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  background: var(--neutral-100) !important;
+  color: var(--neutral-700) !important;
+}
+
+.mat-mdc-cell {
+  border-bottom-color: var(--neutral-200) !important;
+  color: var(--neutral-700) !important;
+}
+
+.mat-mdc-row:hover .mat-mdc-cell {
+  background-color: var(--neutral-50) !important;
+}
+
+// Enhanced dialog styles
+.mat-mdc-dialog-container {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+// Enhanced snackbar styles
+.mat-mdc-snack-bar-container {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+// Enhanced progress spinner
+.mat-mdc-progress-spinner circle {
+  stroke: var(--primary-600) !important;
+}
+
+// Enhanced tabs
+.mat-mdc-tab {
+  text-transform: uppercase !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+}
+
+.mat-mdc-tab-group.mat-mdc-tab-group {
+  border-bottom: 1px solid var(--neutral-200) !important;
+}
+
+// Enhanced select and autocomplete
+.mat-mdc-select-value,
+.mat-mdc-autocomplete-trigger {
+  color: var(--neutral-700) !important;
+}
+
+.mat-mdc-option {
+  color: var(--neutral-700) !important;
+}
+
+.mat-mdc-option:hover {
+  background-color: var(--neutral-50) !important;
+}
+
+.mat-mdc-option.mdc-list-item--selected {
+  background-color: var(--primary-50) !important;
+  color: var(--primary-700) !important;
+}
+
+// Enhanced checkbox and radio
+.mat-mdc-checkbox .mdc-checkbox__checkmark {
+  color: white !important;
+}
+
+.mat-mdc-checkbox-checked .mdc-checkbox__background {
+  background-color: var(--primary-600) !important;
+  border-color: var(--primary-600) !important;
+}
+
+.mat-mdc-radio-checked .mdc-radio__outer-circle {
+  border-color: var(--primary-600) !important;
+}
+
+.mat-mdc-radio-checked .mdc-radio__inner-circle {
+  background-color: var(--primary-600) !important;
+}
+
+// Enhanced slider
+.mat-mdc-slider-track-fill {
+  background-color: var(--primary-600) !important;
+}
+
+.mat-mdc-slider-thumb {
+  background-color: var(--primary-600) !important;
+  border: 2px solid white !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+// Enhanced chip
+.mat-mdc-chip {
+  border-radius: var(--radius-xl) !important;
+  font-weight: 500 !important;
+  font-size: var(--font-size-xs) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+// Enhanced tooltip
+.mat-mdc-tooltip {
+  border-radius: var(--radius-md) !important;
+  font-size: var(--font-size-xs) !important;
+  font-weight: 500 !important;
+}

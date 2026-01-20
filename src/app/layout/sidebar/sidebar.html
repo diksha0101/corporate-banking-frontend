@@ -1,0 +1,66 @@
+<nav class="enterprise-sidebar">
+  <div class="sidebar-header">
+    <h3 class="sidebar-title">Navigation</h3>
+    <div class="role-badge">
+      <span class="role-text">{{ role | titlecase }}</span>
+    </div>
+  </div>
+
+  <div class="sidebar-content">
+    <!-- ADMIN NAVIGATION -->
+    <div class="nav-section" *ngIf="role === 'ADMIN'">
+      <h4 class="nav-section-title">Administration</h4>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/admin" routerLinkActive="active" class="nav-link interactive-element">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2-4h.01M9 16h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>User Management</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- RELATIONSHIP MANAGER NAVIGATION -->
+    <div class="nav-section" *ngIf="role === 'RM'">
+      <h4 class="nav-section-title">Client Management</h4>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/rm/clients" routerLinkActive="active" class="nav-link interactive-element">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>My Clients</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/rm/clients/new" routerLinkActive="active" class="nav-link interactive-element">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 5v6m-3-3h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>Create Client</span>
+          </a>
+        </li>
+      </ul>
+
+    </div>
+
+    <!-- ANALYST NAVIGATION -->
+    <div class="nav-section" *ngIf="role === 'ANALYST'">
+      <h4 class="nav-section-title">Credit Review</h4>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/analyst" routerLinkActive="active" class="nav-link interactive-element">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Credit Review</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

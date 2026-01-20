@@ -1,0 +1,15 @@
+<h2>My Credit Requests</h2>
+
+<table>
+  <tr>
+    <th>Amount</th>
+    <th>Tenure</th>
+    <th>Status</th>
+  </tr>
+
+  <tr *ngFor="let r of requests">
+    <td>{{ r.requestAmount }}</td>
+    <td>{{ r.tenureMonths }}</td>
+    <td>{{ r.status }}</td>
+  </tr>
+</table>

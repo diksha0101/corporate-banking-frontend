@@ -1,0 +1,128 @@
+<div class="client-details-container">
+  <div *ngIf="loading" class="loading">
+    <p>Loading client details...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+    <button (click)="goBack()" class="back-btn">Go Back</button>
+  </div>
+
+  <div *ngIf="client && !loading" class="client-content">
+    <div class="header-section">
+      <button (click)="goBack()" class="back-btn">← Back to Clients</button>
+      <h2>{{ client.companyName }}</h2>
+      <button 
+        *ngIf="!editMode" 
+        (click)="toggleEditMode()" 
+        class="edit-btn">
+        Edit Client
+      </button>
+    </div>
+
+    <!-- View Mode -->
+    <div *ngIf="!editMode" class="client-info">
+      <div class="info-section">
+        <h3>Company Information</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Company Name:</label>
+            <span>{{ client.companyName }}</span>
+          </div>
+          <div class="info-item">
+            <label>Industry:</label>
+            <span>{{ client.industry }}</span>
+          </div>
+          <div class="info-item">
+            <label>Address:</label>
+            <span>{{ client.address }}</span>
+          </div>
+          <div class="info-item">
+            <label>Annual Turnover:</label>
+            <span>{{ client.annualTurnover | number:'1.0-0' }}</span>
+          </div>
+          <div class="info-item">
+            <label>Documents Status:</label>
+            <span [class]="client.documentsSubmitted ? 'status-submitted' : 'status-pending'">
+              {{ client.documentsSubmitted ? 'Submitted' : 'Pending' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3>Primary Contact</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Name:</label>
+            <span>{{ client.primaryContact.name }}</span>
+          </div>
+          <div class="info-item">
+            <label>Email:</label>
+            <span>{{ client.primaryContact.email }}</span>
+          </div>
+          <div class="info-item">
+            <label>Phone:</label>
+            <span>{{ client.primaryContact.phone }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Mode -->
+    <div *ngIf="editMode" class="edit-form">
+      <form [formGroup]="editForm" (ngSubmit)="updateClient()">
+        <div class="form-section">
+          <h3>Company Information</h3>
+          <div class="form-grid">
+            <div class="form-item">
+              <label>Company Name:</label>
+              <input formControlName="companyName" type="text" required>
+            </div>
+            <div class="form-item">
+              <label>Industry:</label>
+              <input formControlName="industry" type="text" required>
+            </div>
+            <div class="form-item">
+              <label>Address:</label>
+              <input formControlName="address" type="text" required>
+            </div>
+            <div class="form-item">
+              <label>Annual Turnover:</label>
+              <input formControlName="annualTurnover" type="number" min="0" required>
+            </div>
+            <div class="form-item">
+              <label>
+                <input formControlName="documentsSubmitted" type="checkbox">
+                Documents Submitted
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Primary Contact</h3>
+          <div formGroupName="primaryContact" class="form-grid">
+            <div class="form-item">
+              <label>Name:</label>
+              <input formControlName="name" type="text" required>
+            </div>
+            <div class="form-item">
+              <label>Email:</label>
+              <input formControlName="email" type="email" required>
+            </div>
+            <div class="form-item">
+              <label>Phone:</label>
+              <input formControlName="phone" type="text" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="save-btn">Save Changes</button>
+          <button type="button" (click)="cancelEdit()" class="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
